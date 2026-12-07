@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2d2a24">
+<title>Recanto do Sabor — Praia das Neves</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#fdf8f0;color:#2d2a24;line-height:1.6}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.container{max-width:1100px;margin:auto;padding:0 20px}
+header{background:linear-gradient(#0006,#0007),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85') center/cover;color:#fff;padding:100px 20px 80px;text-align:center}
+header h1{font-size:clamp(2rem,5vw,3.5rem);margin:12px 0;font-weight:700}
+header p{font-size:clamp(1rem,2vw,1.2rem);max-width:650px;margin:0 auto 15px}
+.tagline{display:inline-block;background:#ffffff33;backdrop-filter:blur(6px);padding:8px 20px;border:1px solid #ffffff55;border-radius:30px}
+.marquee{background:#c0392b;color:white;padding:10px 0;overflow:hidden;white-space:nowrap;letter-spacing:2px;font-size:.85rem}
+.marquee span{display:inline-block;animation:scroll 24s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:65px 0;background:#fff}
+section:nth-of-type(even){background:#fdf8f0}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);color:#8b4513;text-align:center;margin-bottom:10px}
+.section-sub{text-align:center;color:#666;margin:0 auto 35px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#fdf8f0;border:1px solid #f0e6d6;border-radius:12px;padding:26px;box-shadow:0 4px 15px #0000000d}
+.card h3,.menu-category h3{color:#c0392b;margin-bottom:9px}
+.card p{color:#555}
+.about-content,.location-content{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-content img{width:100%;height:300px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px #0002}
+.about-text p,.location-text p{color:#444;margin-bottom:15px}
+.about-text strong{color:#8b4513}
+.menu-category{margin:0 auto 28px;max-width:900px}
+.menu-category h3{border-bottom:2px solid #c0392b;padding-bottom:8px}
+.menu-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px dashed #e0d5c5}
+.menu-item:last-child{border:0}
+.menu-info h4{font-size:1.02rem}.menu-info p{font-size:.85rem;color:#777}
+.menu-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.menu-price{font-weight:700;color:#c0392b;white-space:nowrap}
+.btn-order,.btn-whatsapp{background:#25D366;color:white;border-radius:24px;font-weight:600}
+.btn-order{padding:6px 14px;font-size:.82rem}
+.btn-order:hover,.btn-whatsapp:hover{background:#1da851}
+.pix-box{background:white;border:2px dashed #c0392b;border-radius:12px;padding:28px;text-align:center;max-width:500px;margin:auto}
+.pix-key{font-size:clamp(1.1rem,4vw,1.6rem);font-weight:700;overflow-wrap:anywhere;margin:10px 0;cursor:pointer}
+.pix-key:hover{color:#c0392b}.pix-box small{color:#888}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.gallery-item{height:200px;position:relative;overflow:hidden;border-radius:10px}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item span{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 10px;color:white;background:linear-gradient(transparent,#000b)}
+.hours-box{background:#fdf8f0;border-left:4px solid #c0392b;padding:18px;border-radius:0 8px 8px 0;margin:15px 0}
+.hours-box strong{display:block;color:#8b4513}
+.map-embed{height:300px;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #0002}
+.map-embed iframe{width:100%;height:100%;border:0}
+.contact-box{text-align:center;max-width:600px;margin:auto}
+.contact-box p{color:#555;margin:15px 0 25px}
+.btn-whatsapp{display:inline-block;padding:13px 32px;box-shadow:0 4px 15px #25d3664d}
+footer{background:#2d2a24;color:#ccc;text-align:center;padding:28px 15px;font-size:.9rem}
+footer a{color:#e67e22}
+#admin-toggle{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border:0;border-radius:50%;background:#2d2a24;color:white;font-size:1.3rem;z-index:1000;box-shadow:0 4px 15px #0005;cursor:pointer}
+#admin-panel{display:none;background:white;border:2px solid #c0392b;border-radius:12px;padding:24px;margin:25px auto;max-width:900px;box-shadow:0 10px 40px #0002}
+#admin-panel h2{text-align:center;color:#c0392b}
+.admin-note{text-align:center;color:#888;font-size:.82rem;margin:8px 0 18px}
+#admin-panel label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 5px;color:#555}
+#admin-panel input,#admin-panel textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font:inherit}
+.admin-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+#admin-panel button{padding:10px 18px;border:0;border-radius:22px;cursor:pointer;font-weight:600}
+.btn-save{background:#27ae60;color:white}.btn-reset{background:#c0392b;color:white}.btn-close{background:#666;color:white}
+@media(max-width:700px){.about-content,.location-content{grid-template-columns:1fr}.about-content img{height:220px}header{padding:70px 18px 55px}section{padding:48px 0}.menu-item{align-items:flex-start}.menu-actions{flex-direction:column;align-items:flex-end}.menu-price{font-size:.95rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tagline">Praia das Neves · Ilha de Maré · Salvador/BA</div>
+  <h1>Comida que chega com a maré.</h1>
+  <p>Café da manhã, comida caseira e moquecas da Ilha de Maré, de frente para o mar.</p>
+  <p style="font-size:.9rem;opacity:.9">Funcionamos aos finais de semana e feriados · demais dias com agendamento</p>
+</header>
+<div class="marquee"><span>✦ MOQUECA DA ILHA ✦ MARÉ ✦ SOL ✦ MARISCADA ✦ PETISCOS ✦ CERVEJA GELADA ✦ PRAIA DAS NEVES ✦ MOQUECA DA ILHA ✦ MARÉ ✦ SOL ✦ MARISCADA ✦ PETISCOS ✦ CERVEJA GELADA ✦</span></div>
+
+<section id="escolhas"><div class="container">
+<p style="text-align:center;color:#c0392b;font-weight:600;letter-spacing:2px;font-size:.8rem;margin-bottom:10px">DIRETO DO MAR</p>
+<h2 class="section-title">Escolhas do dia.</h2><p class="section-sub">Sabor baiano, panela no fogo e aquela brisa que faz a viagem valer a pena.</p>
+<div class="grid-3">
+<div class="card"><h3>Moquecas da casa</h3><p>Peixe, camarão, siri, peguari e as combinações que só a ilha inventa.</p></div>
+<div class="card"><h3>Mariscada completa</h3><p>Do mar para a mesa, com pirão, arroz, feijão fradinho e farofa.</p></div>
+<div class="card"><h3>Pastel & caldos</h3><p>Petiscos para esticar a conversa olhando o horizonte.</p></div>
+</div></div></section>
+
+<section id="sobre"><div class="container">
+<p style="text-align:center;color:#c0392b;font-weight:600;font-size:.8rem;letter-spacing:2px">01 · UM RECANTO À BEIRA-MAR</p>
+<h2 class="section-title">O melhor da ilha é servido aqui.</h2>
+<div class="about-content">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=85" alt="Ambiente de restaurante">
+<div class="about-text"><p>O <strong>Recanto do Sabor</strong> fica na Praia das Neves, Ilha de Maré. Tem café da manhã, almoço com comida caseira, petiscos, lanches e bebidas geladas para aproveitar sem pressa.</p><p>Um lugar onde o mar encontra a panela, e cada prato conta um pouco da nossa história.</p></div>
+</div></div></section>
+
+<section id="cardapio"><div class="container"><h2 class="section-title">Cardápio completo</h2><p class="section-sub">Escolha seu prato. Clique em “Pedir” e mande direto para o WhatsApp.</p><div id="menu-container"></div></div></section>
+
+<section id="pagamento"><div class="container"><h2 class="section-title">Pagamento</h2><p class="section-sub">Pix, simples como a maré.</p>
+<div class="pix-box"><p style="font-size:.8rem;color:#888;letter-spacing:1px">CHAVE PIX · CAIXA ECONÔMICA FEDERAL</p><div class="pix-key" id="pix-key" title="Toque para copiar" role="button" tabindex="0">71988031391</div><small>Titular: Cassilda Bessa Nascimento</small><p id="pix-feedback" style="margin-top:12px;font-size:.82rem;color:#25a65a">Toque na chave para copiar</p></div>
+</div></section>
+
+<section id="galeria"><div class="container"><h2 class="section-title">Um pouco do nosso recanto.</h2><p class="section-sub">Fotos do perfil oficial @recantodosabor_neves</p>
+<div class="gallery">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" alt="Praia e mar"><span>Praia das Neves</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80" alt="Comida preparada"><span>Sabores da casa</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Mesa de restaurante"><span>Mesa posta</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700&q=80" alt="Paisagem ao entardecer"><span>Fim de tarde</span></div>
+</div></div></section>
+
+<section id="localizacao"><div class="container"><h2 class="section-title">Onde o mapa encontra o mar.</h2><div class="location-content">
+<div class="location-text"><p>Ao descer em Praia das Neves, siga pelo lado esquerdo da ilha, pelo manguezal, no lado oposto à Igreja Nossa Senhora das Neves. Logo você avistará o Recanto do Sabor.</p>
+<div class="hours-box"><strong>Horário de funcionamento</strong><p style="margin:0;font-size:.9rem">Finais de semana e feriados · demais dias com agendamento</p></div>
+<p><a class="whatsapp-link" href="https://wa.me/5571988031391" target="_blank" rel="noopener" style="color:#25D366;font-weight:600">Agendar pelo WhatsApp ↗</a></p>
+</div>
+<div class="map-embed"><iframe src="https://www.google.com/maps?q=Praia%20das%20Neves%2C%20Ilha%20de%20Mar%C3%A9%2C%20Salvador%20BA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa da Praia das Neves"></iframe></div>
+</div></div></section>
+
+<section id="contato"><div class="container"><div class="contact-box"><h2 class="section-title">Até já, na beira do mar.</h2><p>Fale com a gente pelo WhatsApp e garanta sua mesa ou faça seu pedido.</p><a class="btn-whatsapp whatsapp-link" href="https://wa.me/5571988031391" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div></section>
+<footer><p>© <span id="year"></span> Recanto do Sabor · Praia das Neves · Ilha de Maré · Salvador/BA</p><p style="margin-top:8px">Feito com carinho à beira-mar 🌊</p></footer>
+
+<button id="admin-toggle" type="button" title="Painel administrativo" aria-label="Abrir painel administrativo">⚙️</button>
+<div id="admin-panel">
+<h2>Editar meu site</h2>
+<p class="admin-note">As alterações ficam salvas somente neste navegador/dispositivo.</p>
+<label for="admin-whatsapp">WhatsApp (país + DDD + número, somente números)</label><input id="admin-whatsapp" inputmode="numeric" placeholder="5571988031391">
+<label for="admin-pix">Chave Pix</label><input id="admin-pix" placeholder="Sua chave Pix">
+<label for="admin-menu">Cardápio (uma linha por produto: Categoria | Item | Descrição | Preço)</label>
+<textarea id="admin-menu" rows="9" placeholder="Moquecas | Moqueca de peixe | Peixe fresco, dendê e leite de coco | R$ 85,00"></textarea>
+<div class="admin-buttons"><button class="btn-save" id="btn-save" type="button">Salvar alterações</button><button class="btn-reset" id="btn-reset" type="button">Restaurar padrão</button><button class="btn-close" id="btn-close" type="button">Fechar</button></div>
+<p id="admin-feedback" class="admin-note" aria-live="polite"></p>
+</div>
+
+<script>
+const DEFAULT_DATA={
+ whatsapp:"5571988031391",
+ pix:"71988031391",
+ menu:[
+  {cat:"Moquecas",item:"Moqueca de peixe",desc:"Peixe fresco, dendê e leite de coco",price:"R$ 85,00"},
+  {cat:"Moquecas",item:"Moqueca de camarão",desc:"Camarão da ilha, dendê e coentro",price:"R$ 120,00"},
+  {cat:"Moquecas",item:"Moqueca de siri",desc:"Siri catado, tomate e pimentão",price:"R$ 110,00"},
+  {cat:"Mariscadas",item:"Mariscada completa",desc:"Camarão, siri, peixe, pirão, arroz, feijão fradinho e farofa",price:"R$ 150,00"},
+  {cat:"Petiscos",item:"Pastel de camarão",desc:"Massa crocante, recheio generoso",price:"R$ 25,00"},
+  {cat:"Petiscos",item:"Caldo de sururu",desc:"Caldo quente com sururu fresco",price:"R$ 30,00"},
+  {cat:"Bebidas",item:"Cerveja gelada",desc:"Long neck gelada",price:"R$ 10,00"}
+]};
+const STORAGE_KEY="recanto_data_v1";
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&Array.isArray(saved.menu))return {...DEFAULT_DATA,...saved};
+ }catch(e){console.warn("Não foi possível ler os dados salvos.",e)}
+ return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+let data=loadData();
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function validPhone(value){return String(value).replace(/\D/g,"")}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function renderMenu(){
+ const container=document.getElementById("menu-container");
+ const categories=[...new Set(data.menu.map(item=>item.cat))];
+ if(!data.menu.length){container.innerHTML='<p class="section-sub">Cardápio em atualização. Fale com a gente pelo WhatsApp.</p>';return}
+ container.innerHTML=categories.map(cat=>{
+  const items=data.menu.filter(item=>item.cat===cat);
+  return `<div class="menu-category"><h3>${esc(cat)}</h3>${items.map(item=>{
+   const message=encodeURIComponent(`Olá! Gostaria de pedir: ${item.item} (${item.price}).`);
+   return `<div class="menu-item"><div class="menu-info"><h4>${esc(item.item)}</h4><p>${esc(item.desc)}</p></div><div class="menu-actions"><span class="menu-price">${esc(item.price)}</span><a class="btn-order" href="https://wa.me/${validPhone(data.whatsapp)}?text=${message}" target="_blank" rel="noopener">Pedir</a></div></div>`;
+  }).join("")}</div>`;
+ }).join("");
+}
+function renderPix(){document.getElementById("pix-key").textContent=data.pix||"Chave Pix não informada"}
+function renderWhatsApp(){
+ document.querySelectorAll(".whatsapp-link").forEach(link=>{link.href=`https://wa.me/${validPhone(data.whatsapp)}`});
+}
+function updateAdminFields(){
+ document.getElementById("admin-whatsapp").value=data.whatsapp;
+ document.getElementById("admin-pix").value=data.pix;
+ document.getElementById("admin-menu").value=data.menu.map(m=>`${m.cat} | ${m.item} | ${m.desc} | ${m.price}`).join("\n");
+}
+function renderAll(){renderMenu();renderPix();renderWhatsApp();updateAdminFields()}
+function showCopyFeedback(message){document.getElementById("pix-feedback").textContent=message}
+async function copyPix(){
+ const key=data.pix||"";
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(key)}
+  else{
+   const temp=document.createElement("textarea");temp.value=key;temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();
+   const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Cópia não disponível");
+  }
+  showCopyFeedback("Chave Pix copiada!");
+ }catch(e){showCopyFeedback("Não foi possível copiar automaticamente. Selecione e copie a chave.");}
+}
+document.getElementById("pix-key").addEventListener("click",copyPix);
+document.getElementById("pix-key").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();copyPix()}});
+const panel=document.getElementById("admin-panel");
+document.getElementById("admin-toggle").addEventListener("click",()=>{
+ panel.style.display=panel.style.display==="block"?"none":"block";
+ if(panel.style.display==="block"){updateAdminFields();panel.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+document.getElementById("btn-close").addEventListener("click",()=>panel.style.display="none");
+document.getElementById("btn-save").addEventListener("click",()=>{
+ const phone=validPhone(document.getElementById("admin-whatsapp").value);
+ const pix=document.getElementById("admin-pix").value.trim();
+ const raw=document.getElementById("admin-menu").value.trim();
+ if(phone.length<10||phone.length>15){alert("Informe um WhatsApp válido com código do país e DDD.");return}
+ const menu=[];
+ if(raw){
+  for(const [index,line] of raw.split(/\r?\n/).entries()){
+   const parts=line.split("|").map(part=>part.trim());
+   if(parts.length!==4||parts.some(part=>!part)){
+    alert(`Confira a linha ${index+1} do cardápio. Use: Categoria | Item | Descrição | Preço`);return;
+   }
+   menu.push({cat:parts[0],item:parts[1],desc:parts[2],price:parts[3]});
+  }
+ }
+ data={whatsapp:phone,pix,menu};
+ try{saveData();renderAll();document.getElementById("admin-feedback").textContent="Alterações salvas neste dispositivo."}
+ catch(e){alert("Não foi possível salvar. Verifique o armazenamento do navegador.");}
+});
+document.getElementById("btn-reset").addEventListener("click",()=>{
+ if(!confirm("Restaurar o cardápio, WhatsApp e Pix para os dados originais?"))return;
+ data=JSON.parse(JSON.stringify(DEFAULT_DATA));
+ try{saveData();renderAll();document.getElementById("admin-feedback").textContent="Dados padrão restaurados."}
+ catch(e){alert("Não foi possível salvar os dados.");}
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderAll();
+</script>
+</body>
+</html>
